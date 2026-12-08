@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.graphics.BitmapFactory
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -41,7 +42,8 @@ class NotificationHelper(private val context: Context) : ReminderNotifier {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.ic_notification_call)
+            .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.drawable.ic_app_logo))
             .setContentTitle(reminder.title)
             .setContentText(reminder.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(reminder.body))
